@@ -1,12 +1,18 @@
 package com.kelvinkamara.seekbar
 
 import android.os.Bundle
+import android.widget.SeekBar
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var seekBar: SeekBar
+    private lateinit var textViewProgress: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -16,5 +22,41 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        seekBar = findViewById(R.id.seekBar)
+        textViewProgress = findViewById(R.id.textViewProgress)
+
+        seekBar.setOnSeekBarChangeListener(object: SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(
+                p0: SeekBar?,
+                p1: Int,
+                p2: Boolean
+            ) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "onProgressChanged",
+                    Toast.LENGTH_SHORT
+                ).show()
+                textViewProgress.text = "Rate = " + seekBar.progress.toString()
+            }
+
+            override fun onStartTrackingTouch(p0: SeekBar?) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "onStartTrackingTouch",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            override fun onStopTrackingTouch(p0: SeekBar?) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "onStopTrackingTouch",
+                    Toast.LENGTH_SHORT
+                ).show()
+                textViewProgress.text = "Final rate = " + p0!!.progress.toString()
+            }
+
+        })
     }
 }
